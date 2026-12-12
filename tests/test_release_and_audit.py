@@ -20,6 +20,16 @@ from build_workspace import prepare_directory, workspace, UnsafeWorkspace
 from compare_everything import validate_reference
 
 
+class RepositoryLayoutTests(unittest.TestCase):
+    def test_shared_contributor_guidance(self):
+        guidance = root / 'AGENTS.md'
+        alias = root / 'CLAUDE.md'
+        self.assertFalse(guidance.is_symlink(), 'AGENTS.md must be the source, not a link')
+        self.assertTrue(guidance.is_file(), 'Missing contributor guidance')
+        self.assertTrue(alias.is_symlink(), 'Do not maintain a separate CLAUDE.md copy')
+        self.assertEqual(os.readlink(alias), guidance.name, 'Use a repository-relative link')
+
+
 class ReleaseTests(unittest.TestCase):
     def test_public_configuration_and_stale_cleanup(self):
         with tempfile.TemporaryDirectory() as temporary:
