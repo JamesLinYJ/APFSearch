@@ -1,49 +1,103 @@
 <p align="center">
-  <img src="Resources/Brand/AppIcon.svg" width="144" height="144" alt="APFSearch icon">
+  <img src="Resources/Brand/AppIcon.svg" width="112" height="112" alt="">
 </p>
+
 <h1 align="center">APFSearch</h1>
-<p align="center"><strong>Local file search, built for macOS.</strong><br>All-Purpose File Search</p>
-<p align="center"><code>macOS 14+</code> &nbsp; <code>Apple Silicon + Intel</code> &nbsp; <code>Swift + Rust</code> &nbsp; <a href="LICENSE">MIT</a></p>
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center"><a href="#features">Features</a> · <a href="#download">Download</a> · <a href="#getting-started">Getting started</a> · <a href="#search">Search</a> · <a href="#documentation">Documentation</a></p>
 
----
+<p align="center"><strong>Local file search for macOS</strong><br>All-Purpose File Search · macOS 14+ · <a href="LICENSE">MIT</a></p>
 
-APFSearch brings filename, path, and metadata search to an AppKit interface with a shared command-line client. It builds its own APFS-aware index independently of Spotlight.
+<p align="center">
+  <a href="https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.dmg"><strong>Download Universal DMG</strong></a> ·
+  <a href="https://github.com/JamesLinYJ/APFSearch/releases/tag/v1.0.1">v1.0.1</a> · <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-> **Scope.** This is not a complete Everything replacement and is not affiliated with voidtools. Full-volume correctness, real-world latency, advanced query compatibility, and minimum-OS hardware compatibility still need validation. See [current limitations](#current-limitations).
+<p align="center"><a href="#getting-started">Getting started</a> · <a href="#search">Search</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
 
-## Features
+<p align="center">Find a PDF you edited today, even if you forgot its name.<br><code>ext:pdf dm:today</code> &nbsp; → &nbsp; <kbd>Space</kbd> Preview &nbsp; · &nbsp; <kbd>⇧⌘R</kbd> Show in Finder</p>
 
-| Find | Work |
-| :--- | :--- |
-| **Flexible queries**<br>Combine names, paths, extensions, sizes, dates, Boolean expressions, and regular expressions. | **Familiar controls**<br>Native result tables, tabs, keyboard shortcuts, Quick Look, and Finder actions. |
-| **Independent indexing**<br>APFS enumeration, incremental file-change monitoring, and visible coverage gaps. | **Reviewable file actions**<br>Rename, copy, move, and trash files with conflict previews and operation history. |
-| **Beyond filenames**<br>On-demand content extraction, image and media properties, duplicate checks, and offline file lists. | **Your language**<br>English, Simplified and Traditional Chinese, Japanese, Korean, Russian, Spanish, and Portuguese through native String Catalogs. |
-
-## Download
-
-**[v1.0.1 stable](https://github.com/JamesLinYJ/APFSearch/releases/tag/v1.0.1)** · macOS 14 or later
-
-| Your Mac | Download |
-| :--- | :--- |
-| Universal (both architectures) | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.zip) |
-| Apple Silicon (M series) | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-AppleSilicon.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-AppleSilicon.zip) |
-| Intel Mac | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Intel.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Intel.zip) |
-
-Choose Universal if you are unsure. Open the DMG and drag APFSearch into Applications, or use the ZIP for manual deployment. Applications and DMGs are Developer ID signed and Apple notarized; ZIPs carry the stapled application. [SHA-256 checksums](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/SHA256SUMS.txt).
-
-Intel code has been exercised under Rosetta; physical Intel hardware and macOS 14 still need validation.
-
-Version 1.0.1 fixes synchronous filesystem access during result selection, corrects path-bar icon sizing, and reduces redundant work during large deletion or rename bursts. SQLite data, settings, derived caches and query semantics are unchanged. See the [release notes](docs/releases/1.0.1.md) and [snapshot design](docs/SNAPSHOT_SHARING.md).
-
-The compact layout introduced in 0.1.4 remains in place. Its five-round, 5.69-million-entry comparison used 49.5% less resident memory than the preceding compact candidate; this is not a comparison with 0.1.3 or a whole-machine guarantee. See the [measurements and remaining limits](docs/SHARED_PATH_LAYOUT.md#acceptance-results).
+APFSearch builds its own index of the folders and local APFS volumes you choose. The Mac app and command-line client search the same index without relying on Spotlight.
 
 ## Getting started
 
-### Build from source
+1. **Install.** Open the [Universal DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.dmg), drag APFSearch to Applications, then open the app. [Other downloads](#download) · [Build and sign your own copy](#build-from-source)
+2. **Choose what to index.** Start with a folder you know contains PDFs: choose **Index → Choose Index Folders…**, select it, and click **Start Indexing**. You can also select local APFS volumes.
+3. **Try a search.** Enter `ext:pdf`. Add `dm:today` to see only PDFs modified today. Select a result and press <kbd>Space</kbd> to preview it.
 
-Build from source with a **stable Rust toolchain** and **Xcode with macOS SDK 26 or newer**, the Swift compiler, and `xcstringstool`. The default build is universal (`arm64` + `x86_64`) for macOS 14 or later. The newer build SDK enables native Liquid Glass on supported systems without raising the minimum runtime; see the [toolchain checks](docs/BUILD_TOOLCHAIN.md).
+> **Missing a file?** Check **Index → Index Scope and Coverage…** first. A gap can reflect an earlier scan failure as well as a permission issue. If prompted, allow background activity in **System Settings → General → Login Items**. Grant Full Disk Access only if the selected scope needs it. APFSearch skips cloud placeholders rather than downloading them.
+
+## Search
+
+| Find | Type |
+| :--- | :--- |
+| A name containing “invoice” | `invoice` |
+| PDF or DOCX files with “Documents” in the path | `path:Documents ext:pdf;docx` |
+| Files over 10 MiB modified today | `file: size:>10mb dm:today` |
+| Names containing “annual report” or “invoice” | `"annual report" \| invoice` |
+| PDFs without “draft” in the name | `ext:pdf !draft` |
+| Names starting with “report” followed by digits | `regex:^report[0-9]+` |
+| PDFs containing the phrase “annual report” | `ext:pdf content:"annual report"` |
+
+Spaces mean **AND**, `|` means **OR**, and `!` excludes a term. In a size filter, `1mb` means 1,048,576 bytes. For a content search, add an extension or path to limit how many files need reading. Text, code, PDF, DOCX, XLSX, and PPTX extraction runs on demand and may take longer than a name search.
+
+### From Terminal
+
+Open the installed app and choose an index scope first. The bundled CLI returns JSON. Its `search` command requests the first 200 results.
+
+```sh
+cli=/Applications/APFSearch.app/Contents/MacOS/apfsearch-cli
+"$cli" status
+"$cli" search 'ext:pdf dm:today'
+```
+
+## Features
+
+| In the results table | Shortcut |
+| :--- | :--- |
+| Preview with Quick Look / open | <kbd>Space</kbd> / <kbd>Return</kbd> |
+| Show in Finder / copy path | <kbd>⇧⌘R</kbd> / <kbd>⇧⌘C</kbd> |
+| Bookmark the current search | <kbd>⌘D</kbd> |
+| Add another sort column | <kbd>⇧</kbd> + click a column heading |
+
+- **Review changes** before you rename, copy, move, or trash files. Check conflicts and operation history in the app.
+- **Compare files** with duplicate checks and image or media properties. Export a file list to search it offline.
+- **Switch languages.** The interface supports English (the fallback), Simplified and Traditional Chinese, Japanese, Korean, Russian, Spanish, and Portuguese. Regional settings control number and date formats.
+
+## Download
+
+**[v1.0.1](https://github.com/JamesLinYJ/APFSearch/releases/tag/v1.0.1)** · macOS 14 or later · [SHA-256 checksums](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/SHA256SUMS.txt)
+
+| Mac | Installer or archive |
+| :--- | :--- |
+| **Universal** (both architectures) | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Universal.zip) |
+| Apple Silicon (M series) | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-AppleSilicon.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-AppleSilicon.zip) |
+| Intel Mac | [DMG](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Intel.dmg) · [ZIP](https://github.com/JamesLinYJ/APFSearch/releases/download/v1.0.1/APFSearch-1.0.1-Intel.zip) |
+
+Choose Universal if you're unsure. Apps and DMGs are Developer ID signed and notarized by Apple. ZIPs contain the app with its notarization ticket attached. Intel code has run under Rosetta; validation on physical Intel Macs and macOS 14 is still limited.
+
+[What's new in 1.0.1](docs/releases/1.0.1.md): selecting a result no longer waits for synchronous filesystem lookups in the path bar. This release also fixes icon sizing and reduces repeated work during large batches of deletions or renames. It doesn't require rebuilding the index.
+
+## Current limitations
+
+- **Compatibility.** APFSearch is independent of voidtools. It does not implement all Everything 1.5 syntax, property functions, duplicate handling, or advanced batch operations.
+- **File operations.** Batches are limited to 100,000 items. Quick Look and dragging require loaded rows. An unresolved selection blocks the operation rather than applying it to only part of the selection. Identical content alone does not establish APFS clone status or recoverable disk space.
+- **Coverage and performance.** An invalid or overflowing cache journal can require a slower recovery from SQLite. Some snapshot and sorting work still grows with the index. Full-volume coverage, crash and event-loss recovery, whole-machine latency, and installed-app behavior still need testing under real workloads.
+
+<details>
+<summary><strong>Where the index lives and how it works</strong></summary>
+
+The app stores its index and settings (format 1) in `~/Library/Application Support/APFSearch/v1`. Upgrades from 0.1.6 keep that data. Earlier development data elsewhere is left untouched. Before uninstalling, unregister the background service and disable launch at login. Keep the directory to preserve your settings and index.
+
+Swift provides the AppKit search window and SwiftUI settings. The Rust core starts FSEvents before traversal, scans with `getattrlistbulk`, and reconciles changes against the filesystem. It keeps separate entries for hard links and doesn't descend through directory symlinks. No root access, kernel extension, or SIP change is required.
+
+SQLite in WAL mode is the source of truth. Each query uses one immutable snapshot. The derived cache can be rebuilt. The engine uses substring candidates, Roaring bitmaps, numeric columns, Unicode normalization, case folding, and PCRE2. Content extraction and hashing can be cancelled separately.
+
+In a [five-round comparison](docs/SHARED_PATH_LAYOUT.md#acceptance-results) with 5,692,629 entries, the shared-path layout reduced median resident memory after queries by 49.5% versus the previous compact-column candidate, not version 0.1.3. Physical footprint barely changed. This was one Apple Silicon workload, not a system-wide guarantee.
+
+</details>
+
+## Build from source
+
+From the repository root on macOS, use stable Rust, Python 3, and Xcode with the **macOS 26+ SDK**, Swift, and `xcstringstool`. The app's **deployment target is macOS 14**. [Toolchain checks](docs/BUILD_TOOLCHAIN.md)
 
 ```sh
 # Install both macOS compilation targets once.
@@ -53,115 +107,43 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 APFSEARCH_COMPILE_ONLY=1 ./build.sh
 ```
 
-Output: `APFSearch-build/APFSearch.app` under the current user's system temporary directory; the build prints the full path. Set `APFSEARCH_BUILD_DIR` to use another directory. Build and release paths must belong to the current user, with trusted ancestors and no writable-by-others output entries or symlinks. Unsafe existing paths are refused; compiler caches remain reusable. SQLite and PCRE2 are linked statically; Cargo uses the pinned dependencies in `core/Cargo.lock`.
+This builds the universal app, indexer, and CLI without installing them. The script prints the path to `APFSearch-build/APFSearch.app` in your system temporary directory.
 
-The app, indexer, and CLI each contain both architectures. For a faster local development build, set `APFSEARCH_ARCHITECTURES=arm64` or `APFSEARCH_ARCHITECTURES=x86_64`. The deployment target is shared by the Rust build, Swift compiler, bundle metadata, and test bundles through `scripts/build_configuration.py`. Select a particular Xcode with `DEVELOPER_DIR` if you have multiple installations.
-
-**To run the authenticated service**, build with your own Apple Developer signing identity:
+**To run the XPC service**, sign the app, CLI, and indexer with the same trusted Apple Developer team identity. Replace the example identity below. Unsigned and ad-hoc builds cannot authenticate. Distribution also requires [notarization](docs/DISTRIBUTION.md).
 
 ```sh
 APFSEARCH_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)' ./build.sh
 ```
 
-The app, CLI, and service must use the same trusted team signature. Unsigned or ad-hoc builds are compilation artifacts; they cannot use the production XPC service. Signing configuration is kept outside the repository.
-
-1. Copy the signed `APFSearch.app` to `/Applications` and open it.
-2. Choose the folders or local APFS volumes to index.
-3. If prompted, allow background activity in **System Settings → General → Login Items**. Grant **Full Disk Access** only when your chosen scope needs it.
-
-Indexing does not require root, a kernel extension, or disabled SIP. Cloud placeholders are not downloaded automatically. English is the fallback UI language; number and date formatting follows your region independently.
-
-## Search
-
-| Query | Finds |
-| :--- | :--- |
-| `invoice` | Names containing “invoice” |
-| `ext:pdf;docx` | PDF and Word files |
-| `size:>10mb dm:today` | Files larger than 10 MB modified today |
-| `path:Documents` | Matches in the file path |
-| `"annual report" \| invoice` | Either the phrase or “invoice” |
-| `regex:^report[0-9]+` | Regular-expression matches |
-| `content:"keyword"` | Text in supported file contents; may take longer |
-
-Spaces combine terms with **AND**, `|` means **OR**, and `!` excludes a term. Content extraction supports text/code, PDF, and Office Open XML. Unsupported formats and unreadable files are reported explicitly.
-
-| Shortcut | Action |
-| :--- | :--- |
-| `Space` on a result | Quick Look |
-| `Return` | Open |
-| `⌘⇧C` | Copy path |
-| `⌘D` | Bookmark the current search |
-| `⇧` + column click | Add a sort column |
-
-The CLI uses the same search service:
-
-```sh
-/Applications/APFSearch.app/Contents/MacOS/apfsearch-cli status
-/Applications/APFSearch.app/Contents/MacOS/apfsearch-cli search 'ext:pdf size:>1mb'
-```
-
 <details>
-<summary><strong>How the index works</strong></summary>
+<summary><strong>Build options and validation</strong></summary>
 
-| Layer | Responsibility |
-| :--- | :--- |
-| Swift / AppKit | Search window, result table, menus, Quick Look, and file actions |
-| SwiftUI | Preferences, filters, bookmarks, and index scope |
-| Rust | APFS traversal, event reconciliation, query parsing, filtering, and sorting |
-| SQLite WAL | Authoritative metadata, preferences, content, and event progress |
-| Derived cache | Rebuildable search columns, postings, ordering, and immutable snapshots |
-
-APFS enumeration uses `getattrlistbulk`. FSEvents starts before the first traversal and triggers reconciliation against the filesystem. Hard links retain every directory entry; directory symlinks are not followed. Inaccessible locations appear in the coverage report.
-
-Substring candidates, Roaring bitmaps, numeric columns, Unicode normalization and case folding, and PCRE2 support query evaluation. Each query binds to one snapshot generation. Content extraction and hashing run separately and support cancellation.
-
-Bundle identifiers are `org.apfsearch.app`, `org.apfsearch.indexer`, and `org.apfsearch.cli`; the Rust package is `apfsearch-core`.
-
-APFSearch stores format-1 preferences and its index in `~/Library/Application Support/APFSearch/v1`. Upgrading from 0.1.6 preserves this data. Earlier development settings and indexes outside this location are neither imported, migrated, nor deleted.
-
-</details>
-
-## Current limitations
-
-- **Compatibility:** Everything 1.5 syntax, property functions, duplicate handling, and advanced bulk operations are not fully equivalent. Unsupported functions should report errors.
-- **Startup and performance:** Cache-journal overflow or invalid history can require SQLite recovery and a slower startup. Some snapshot and ordering work still scales with index size; whole-machine latency and disk activity need continuing measurement.
-- **File actions:** A batch is limited to 100,000 entries. Quick Look and drag initiation require loaded rows. Unresolved selections never silently turn into partial file operations.
-- **Duplicates:** Identical contents do not establish an APFS clone relationship or reclaimable space. Hard links and independently stored identical files are distinguished where known.
-- **Acceptance:** Full authorized-scope enumeration parity, crash/event-loss recovery under real workloads, and final installed-app UI behavior are not fully accepted. The original performance targets have not all been verified. Compiling for macOS 14 and running Intel code under Rosetta do not replace testing on a physical Intel Mac or macOS 14.
-- **Distribution:** The default source build is for compilation checks. Distribution requires signing and notarizing the actual deliverable; see the [distribution guide](docs/DISTRIBUTION.md).
-
-Runtime data lives in `~/Library/Application Support/APFSearch/v1`. Before uninstalling, unregister the background service and disable login launch. Keep the data directory if you want to preserve the index and settings.
-
-## Documentation
-
-| Guide | Contents |
-| :--- | :--- |
-| [Core interface](core/README.md) | Search engine requests and data model |
-| [Incremental indexing](docs/INCREMENTAL_INDEX.md) | Cache recovery and update publication |
-| [Workflow details](docs/WORKFLOWS.md) | File-operation review, query leases, and update lifecycle |
-| [Localization](docs/LOCALIZATION.md) | Stable keys, native language selection, and checks |
-| [Artwork](Resources/Brand/README.md) | Editable SVG icon, monochrome mark, and ICNS generation |
-| [Distribution](docs/DISTRIBUTION.md) | Xcode account upload, notarization, and deliverable verification |
-| [Contributor guidance](AGENTS.md) | Architecture, validation, privacy, and coding standards |
-
-<details>
-<summary><strong>Run validation</strong></summary>
+- Choose a single architecture with `APFSEARCH_ARCHITECTURES=arm64` or `APFSEARCH_ARCHITECTURES=x86_64`. Use `DEVELOPER_DIR` to select Xcode.
+- Set `APFSEARCH_BUILD_DIR` to a directory you own. The workspace checks reject unsafe ancestors, symlinks, and output entries writable by other users.
+- The app build and tests use [the shared deployment target](scripts/build_configuration.py). Standalone Cargo commands run from `core/` use [separate defaults](core/.cargo/config.toml). The build uses `core/Cargo.lock` and statically links SQLite and PCRE2.
+- The Rust package is `apfsearch-core`. See [application identity](macos/ApplicationIdentity.swift) for the app, service, and CLI bundle identifiers.
 
 ```sh
 cargo fmt --manifest-path core/Cargo.toml --check
-PCRE2_SYS_STATIC=1 MACOSX_DEPLOYMENT_TARGET=14.0 cargo test --locked --manifest-path core/Cargo.toml
-./tests/run.sh
+PCRE2_SYS_STATIC=1 MACOSX_DEPLOYMENT_TARGET=14.0 cargo test --locked --manifest-path core/Cargo.toml -- --test-threads=1
+APFSEARCH_SWIFT_ONLY=1 ./tests/run.sh
 python3 tests/run_search_window_tests.py --report validation/search-window.json
 python3 tests/run_feature_tests.py
 python3 tests/check_localization.py
 ```
 
-Tests use isolated fixtures. GUI tests require WindowServer; controller tests do not establish foreground animation or input-method behavior. Large synthetic and live-index benchmarks are opt-in. Local validation reports may contain paths and are excluded from Git.
-
-CI builds and tests committed source directly, without source-generating patches or automatic source commits. Keep local indexes, logs, file lists, and signing material out of commits. `CLAUDE.md` links to `AGENTS.md`.
+The tests use isolated fixtures. GUI tests require WindowServer. Controller tests alone don't cover foreground animation or input methods. Synthetic scale tests and benchmarks against a live index are opt-in. Keep local paths, reports, indexes, file lists, logs, and signing material out of commits.
 
 </details>
 
+## Documentation
+
+| Topic | Guides |
+| :--- | :--- |
+| Search and indexing | [Core interface](core/README.md) · [Incremental indexing](docs/INCREMENTAL_INDEX.md) · [Snapshot sharing](docs/SNAPSHOT_SHARING.md) |
+| App behavior | [File operations and updates](docs/WORKFLOWS.md) · [Localization](docs/LOCALIZATION.md) · [Artwork](Resources/Brand/README.md) |
+| Contributing | [Contributor guide](AGENTS.md) · [Validation workflow](.github/workflows/validate.yml) · [Distribution](docs/DISTRIBUTION.md) |
+
 ## License
 
-Original code and artwork use the [MIT License](LICENSE). Required copyright and permission notices must be retained; the software is provided without warranty. Dependencies retain their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Original code and artwork use the [MIT License](LICENSE). Keep the copyright and permission notices when redistributing. The software comes without warranty. Dependencies retain their [own licenses](THIRD_PARTY_NOTICES.txt).
