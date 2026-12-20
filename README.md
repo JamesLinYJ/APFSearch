@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">APFSearch</h1>
 <p align="center"><strong>Local file search, built for macOS.</strong><br>All-Purpose File Search</p>
-<p align="center"><code>macOS 14+</code> &nbsp; <code>Apple Silicon + Intel</code> &nbsp; <code>Swift + Rust</code> &nbsp; <a href="LICENSE">MIT</a></p>
+<p align="center"><code>macOS 14+</code> &nbsp; <code>Apple Silicon + Intel</code> &nbsp; <code>Swift + Rust</code> &nbsp; <a href="LICENSE">BAN CLAUDE 1.1</a></p>
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center"><a href="#features">Features</a> · <a href="#download">Download</a> · <a href="#getting-started">Getting started</a> · <a href="#search">Search</a> · <a href="#documentation">Documentation</a></p>
 
@@ -164,4 +164,4 @@ CI builds and tests committed source directly, without source-generating patches
 
 ## License
 
-Original code and artwork use the [MIT License](LICENSE). Required copyright and permission notices must be retained; the software is provided without warranty. Dependencies retain their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Original code and artwork are licensed under **BAN CLAUDE 1.1** ([English](LICENSE) · [中文](LICENSE.zh-CN)). The license excludes certain parties and restricts project-wide use of Claude and other restricted systems. Include the copyright notice and full license with copies and binary distributions. Existing valid grants for earlier versions remain unaffected. Dependencies retain their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

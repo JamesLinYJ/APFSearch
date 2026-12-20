@@ -1,21 +1,251 @@
-MIT License
+                              BAN CLAUDE License
+      Bar on Anthropic Nexus — Claude Licensing And Use Denied Expressly
+         License Prohibiting Use by Parties Associated with Anthropic
+                and Expressly Denying Authorization to Claude
+                                 Version 1.1
 
-Copyright (c) 2026 APFSearch contributors
+Copyright © 2026 APFSearch contributors
+SPDX-License-Identifier: LicenseRef-BAN-CLAUDE-1.1
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Important Notice
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  This License excludes certain parties, restricts the use of Restricted
+  Systems such as Claude throughout a Project, and restricts the incorporation
+  or continued use in a Project of materials known to contain output from
+  Restricted Systems. Any breach automatically terminates the authorization of
+  the party in breach. Please pay particular attention to Sections 2 through
+  9, including the obligations that survive termination, the disclaimer of
+  warranties, and the limitation of liability.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+
+1. Grant of Rights and Scope
+
+  “Software” means the software and related documentation that the copyright
+  holder makes available under this version of this License. “You” means the
+  individual or entity that obtains a copy and accepts this License. You may
+  accept this License expressly or, after a reasonable opportunity to read it,
+  by exercising a right that You may exercise only under this License. Merely
+  receiving a copy or reading the terms does not constitute acceptance.
+
+  Provided that You meet the eligibility requirements of Section 2, Your
+  authorization has not been terminated, and You comply with this License, the
+  copyright holder grants You nonexclusive permission, free of charge, to use,
+  copy, modify, merge, publish, distribute, sublicense, and sell copies of the
+  Software and to permit others to do the same under the same conditions.
+  Authorization, attribution of conduct, and termination are determined
+  separately for each party. The same authorization status applies to all
+  copies You obtain under this License.
+
+
+2. Excluded Parties and Suspension
+
+  “Anthropic” includes Anthropic, PBC, its predecessors, successors, and
+  affiliates, and entities that directly or indirectly control, are controlled
+  by, or are under common control with any of the foregoing companies. Control
+  means the ability to determine operating or management decisions through
+  equity ownership, agreements, or other arrangements.
+
+  “Excluded Parties” include Anthropic and the respective employees, officers,
+  directors, interns, consultants, researchers, contractors, subcontractors,
+  agents, representatives, direct investors, suppliers, and business or
+  research partners of each entity included in Anthropic, as well as any
+  individual or entity acting on behalf of, at the direction of, or
+  exclusively for the benefit of any of the foregoing parties. Exclusion is
+  determined by the relationships in effect at the time of the act. Neither
+  the capacity in which a party acts nor the purpose of the act creates an
+  exemption.
+
+  An Excluded Party may neither obtain nor exercise the rights granted by this
+  License. A party’s existing authorization is automatically suspended upon
+  that party becoming an Excluded Party. When all relationships giving rise to
+  exclusion have ended, a party that has accepted this License and obtained a
+  copy and whose authorization has not been terminated is granted
+  authorization for the first time or has its suspension lifted, as
+  applicable, without having to obtain another copy. Lifting a suspension
+  cannot reinstate a terminated authorization.
+
+
+3. Restricted Systems
+
+  A “Restricted System” is any model, product, service, tool, or technology
+  that, as of the time of the relevant act, Anthropic develops, maintains,
+  operates, or provides or has ever developed, maintained, operated, or
+  provided. This includes Claude. All successor, derivative, fine-tuned,
+  distilled, renamed, repackaged, transferred, and spun-off versions of any
+  Restricted System are themselves Restricted Systems. This rule applies at
+  every successive generation. Changes in ownership, control, hosting,
+  interfaces, branding, or means of distribution do not lift the restrictions.
+  If a system first becomes a Restricted System at a later time, that change
+  does not retroactively alter the nature of earlier acts or outputs.
+
+
+4. Scope and Duration of Restrictions on Projects and Materials
+
+  A “Project” is the entire body of coordinated work to design, build,
+  operate, or maintain the same product, service, or deliverable. Its
+  boundaries are determined by actual functions and working relationships.
+  Sharing a repository, infrastructure, personnel, or an organization does not
+  by itself combine Projects. Separating repositories, processes, services, or
+  contracting relationships does not by itself divide a Project.
+
+  Project-wide restrictions apply from the moment a Project first includes,
+  integrates, links to, depends on, or otherwise uses the Software in whole or
+  in part, including the very act of introducing the Software. Project-wide
+  restrictions end only upon genuine and complete cessation of all such use,
+  effective at the time of cessation. Merely retaining archival copies
+  isolated from the Project and no longer used to build, operate, or maintain
+  it does not preclude cessation. Temporary removal, a substitution that
+  leaves an actual dependency in place, or an interruption arranged to
+  circumvent the restrictions does not constitute cessation. The restrictions
+  apply again as soon as use resumes.
+
+  “Restricted Materials” always include the Software, retained copies of it,
+  and copyright-protected derivative works of the Software. While Project-wide
+  restrictions apply, Restricted Materials also include all components of the
+  Project and all related materials, whether or not independently created,
+  including code, binaries, designs, technical specifications, documentation,
+  prompts, data, logs, build artifacts, summaries, and transformed or derived
+  representations. If material belongs to multiple Projects, continued
+  coverage by any one of them suffices to keep that material restricted.
+  Discontinuing a Project does not lift other independently applicable
+  restrictions.
+
+  After You accept this License, Project obligations apply only while
+  Project-wide restrictions are in effect. Acts already completed do not
+  retroactively become breaches because of later acceptance of this License,
+  introduction of the Software, or resumption of its use. The restrictions in
+  Section 5 on present incorporation and continued use still apply.
+
+
+5. Prohibited Conduct
+
+  You must not engage, directly or indirectly, in any of the following acts:
+
+  (i) Knowingly facilitating an Excluded Party’s acquisition or use of the
+      Software.
+
+  (ii) Providing Restricted Materials to a Restricted System, allowing it to
+       access, process, or run Restricted Materials, or using it to design,
+       develop, analyze, execute, test, deploy, or maintain Restricted
+       Materials or to obtain any other assistance with them. This includes
+       using a Restricted System to translate, transpile, port, rewrite,
+       refactor, reproduce, or reimplement Restricted Materials in any
+       language, framework, architecture, or form of representation,
+       regardless of whether the work is based on source code, binaries,
+       pseudocode, or other derived materials and regardless of the degree of
+       similarity of the result.
+
+  (iii) Collecting, storing, indexing, vectorizing, or retrieving Restricted
+        Materials, or making other preparations involving them, for the
+        purpose of developing, training, fine-tuning, distilling, evaluating,
+        benchmarking, or improving a Restricted System, even if the materials
+        are never ultimately used.
+
+  (iv) While Project-wide restrictions apply, incorporating material into the
+       Project or continuing to use it to develop, build, operate, release, or
+       maintain the Project, knowing that the material was generated or
+       modified in whole or in part by a tool that was a Restricted System at
+       the time of generation or modification. Knowingly retaining such
+       preexisting material as a component of the Project when the Software is
+       first introduced, when You first accept this License, or when use of
+       the Software resumes is deemed incorporation at that time. Neither the
+       material’s original purpose nor whether its creator foresaw later
+       integration affects this determination. If You learn of the origin only
+       afterward, the earlier unknowing incorporation does not thereby become
+       a breach. Once You know the origin, necessary measures taken solely to
+       isolate, audit, remove, or replace the material do not constitute
+       continued use. Those measures remain subject to the other prohibitions.
+
+  (v) Circumventing, attempting to circumvent, or knowingly assisting in
+      circumventing the restrictions of this License, including through
+      splitting, conversion, delegation, artificial separation, delayed
+      integration, temporary removal, or version substitution. The timing of
+      an act, intermediaries, APIs, agents, automated processes, repository
+      boundaries, or technical arrangements may not be invoked to avoid
+      responsibility.
+
+
+6. Attribution of Conduct and Public Distribution
+
+  Acts You perform yourself, direct, commission, or authorize, and acts
+  performed within the scope of their assigned tasks by automated processes
+  You configure or enable, are attributable to You. Acts that third parties
+  independently perform outside that scope are not automatically attributable
+  to You solely because of their relationship with You. Each applicable
+  requirement of knowledge, purpose, or circumvention expressly stated in
+  Section 5 must still be met separately.
+
+  Public distribution on the same terms to the general public does not by
+  itself constitute providing materials to a Restricted System, allowing it
+  access, or facilitating acquisition or use by an Excluded Party. A third
+  party’s independent access to, scraping of, or processing of publicly
+  available materials does not by itself constitute a breach by the
+  distributor. This rule does not cover targeted provision, actively
+  connecting a Restricted System, giving instructions, commissioning or
+  authorizing acts, configuring automated processing, or any other separately
+  prohibited conduct. It grants no additional rights to recipients. Public
+  distribution remains subject to Section 7.
+
+
+7. Notices and Downstream Licensing
+
+  Every copy or substantial portion of the Software You make or distribute,
+  including modified versions and binary versions, must be accompanied by this
+  copyright notice and the full text of this License. Additional terms,
+  sublicenses, and licenses covering only earlier versions may neither expand
+  the rights granted by this License nor displace its conditions. Downstream
+  parties that satisfy the conditions of this License may obtain authorization
+  directly from the copyright holder. An upstream breach does not by itself
+  terminate authorization they have independently obtained.
+
+
+8. Breach, Termination, Reinstatement, and Survival
+
+  Breach is determined by the authorization status immediately before the
+  relevant act and the conditions applicable at the time of the act. A party
+  that has accepted this License commits a breach if, without valid
+  authorization, it exercises a right exercisable only under this License, or
+  if any other act attributable to it violates an obligation under this
+  License. Upon any breach, the breaching party’s authorization under this
+  License terminates immediately and automatically, and the party is barred
+  from subsequently obtaining authorization for the first time or obtaining it
+  again. This License does not authorize the act constituting the breach.
+
+  Only express written reinstatement by the copyright holder can lift the
+  termination. Reinstatement takes effect at the specified time or, if none is
+  specified, upon delivery of the written notice of reinstatement.
+  Reinstatement neither overrides exclusion nor retroactively erases a breach.
+  Reinstatement at a given instant is applied before assessing any new act at
+  that same instant. A new breach still results in termination. Downloading
+  again, switching copies, accepting again, ending an affiliation, or
+  discontinuing a Project does not reinstate a terminated authorization.
+
+  Neither suspension nor termination releases You from the restrictions on
+  exercising rights in Section 2 or the obligations in Sections 3 through 7
+  within their respective scopes and periods of application. Project-wide
+  restrictions still end in accordance with Section 4. Restrictions on
+  retained copies and protected derivative works continue for as long as those
+  materials are retained. Sections 8 and 9 and any liability already incurred
+  remain in effect.
+
+
+9. Reservation of Rights, Severability, Warranties, and Limits on Liability
+
+  All rights not granted are reserved. Statutory rights, valid preexisting
+  authorizations, and third-party licenses remain unaffected within their
+  respective actual coverage of parties, materials, versions, and acts. An act
+  requires no authorization under this License and is free of its restrictions
+  only if those independent rights suffice to cover the specific act and all
+  relevant materials involved and You act solely in reliance on those rights.
+  Distinguishable acts and materials are assessed separately. Independent
+  rights do not automatically cover other materials or acts. The invalidity or
+  unenforceability of any provision does not affect the validity of the
+  remaining provisions.
+
+  To the fullest extent permitted by applicable law, the Software is provided
+  “as is,” without any express, implied, or statutory warranties, including
+  warranties of merchantability, fitness for a particular purpose, title, and
+  noninfringement. To the fullest extent permitted by applicable law, the
+  authors and copyright holders are not liable for any claims, damages, or
+  losses arising from the Software or from the use, distribution, or inability
+  to use the Software, regardless of the legal basis of the liability.

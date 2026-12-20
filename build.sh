@@ -61,6 +61,7 @@ swift -module-cache-path "$APFSEARCH_BUILD/ModuleCache" "$APFSEARCH_ROOT/scripts
 xcrun xcstringstool compile "$APFSEARCH_ROOT/Resources/Localizable.xcstrings" --output-directory "$APFSEARCH_APP/Contents/Resources"
 xcrun xcstringstool compile "$APFSEARCH_ROOT/Resources/Features.xcstrings" --output-directory "$APFSEARCH_APP/Contents/Resources"
 xcrun xcstringstool compile "$APFSEARCH_ROOT/Resources/InfoPlist.xcstrings" --output-directory "$APFSEARCH_APP/Contents/Resources"
+cp "$APFSEARCH_ROOT/LICENSE" "$APFSEARCH_ROOT/LICENSE.zh-CN" "$APFSEARCH_APP/Contents/Resources/"
 cp "$APFSEARCH_ROOT/THIRD_PARTY_NOTICES.txt" "$APFSEARCH_APP/Contents/Resources/ThirdPartyNotices.txt"
 python3 "$APFSEARCH_ROOT/scripts/build_update_config.py" "$APFSEARCH_APP"
 xattr -cr "$APFSEARCH_APP"

@@ -4,7 +4,7 @@
 
 `Mark.svg` is a single-color, transparent version for documentation and other small placements. Change its stroke color to adapt it to a light or dark surface. Neither source contains fonts, linked images, scripts, or external resources.
 
-The artwork is original to this project and distributed under its MIT license.
+The artwork is original to this project and distributed under the [BAN CLAUDE 1.1 license](../../LICENSE).
 
 ## Generate the macOS icon
 

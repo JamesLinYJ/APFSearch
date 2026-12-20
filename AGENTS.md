@@ -42,7 +42,7 @@ Do not weaken XPC client validation to bypass a signing problem. Keep release si
 
 Commit source, reusable tests, documentation, and required dependency notices only. Keep filesystem indexes, databases, query history, runtime captures, personal file lists, signing material, local configuration, generated binaries, and machine-specific validation reports out of Git. Use synthetic paths and fixtures in examples. Audit the actual staged tree and commit metadata before publishing; use a GitHub noreply address for commits when needed.
 
-Preserve the MIT license and third-party notices. Do not publish credentials or remove authentication checks in the name of portability. Do not overwrite user data or force-push a shared branch without explicit authorization.
+Preserve both texts of the BAN CLAUDE 1.1 license (LICENSE and LICENSE.zh-CN) and the third-party notices. Do not publish credentials or remove authentication checks in the name of portability. Do not overwrite user data or force-push a shared branch without explicit authorization.
 
 ## Delivery status
 

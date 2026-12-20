@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">APFSearch</h1>
 <p align="center"><strong>为 macOS 打造的本地文件搜索工具。</strong><br>All-Purpose File Search</p>
-<p align="center"><code>macOS 14+</code> &nbsp; <code>Apple Silicon + Intel</code> &nbsp; <code>Swift + Rust</code> &nbsp; <a href="LICENSE">MIT 开源</a></p>
+<p align="center"><code>macOS 14+</code> &nbsp; <code>Apple Silicon + Intel</code> &nbsp; <code>Swift + Rust</code> &nbsp; <a href="LICENSE.zh-CN">BAN CLAUDE 1.1</a></p>
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 <p align="center"><a href="#功能">功能</a> · <a href="#下载">下载</a> · <a href="#开始使用">开始使用</a> · <a href="#搜索">搜索</a> · <a href="#文档">文档</a></p>
 
@@ -164,4 +164,4 @@ CI 直接构建和测试已提交的源码，不依赖生成源码的补丁或�
 
 ## 许可证
 
-原创代码与图标采用 [MIT 许可证](LICENSE)。再分发时须保留相应版权和许可声明；软件不提供担保。依赖项仍遵循各自许可证，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+原创代码与图标采用 **BAN CLAUDE 1.1**（[中文](LICENSE.zh-CN) · [English](LICENSE)）。本许可排除特定主体，并限制整个项目使用 Claude 等受限系统。副本及二进制分发版本须附带版权声明和许可证全文。早期版本的有效既有授权不受影响。依赖项仍遵循各自许可证，详见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
